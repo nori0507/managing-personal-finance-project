@@ -4,7 +4,6 @@ The application solves the problem that many students and young adults face rega
 
 **Note**
 - Layout adjustment for the smaller window has not implemented yet.
-- The application currently uses SQLite on Render's free subscription plan, which does not provide persistent disk storage. As a result, user accounts and financial data may be lost when the service spins down after inactivity, or is redeployed. Users may need to register again and re-enter their information. However, while the service is running and the database remains available, all implemented features function as expected.
 - Unit tests use mocks.
 
 ## Live Application
@@ -50,7 +49,7 @@ Open `index.html` with VS Code Live Server. The page will be redirected to the l
 ## Technology Used in the Application
 - Frontend: HTML, CSS, JavaScript -- Pages, interactions, and API requests 
 - Backend: Node.js, Express -- API endpoints and server logic 
-- Database: SQLite, Sequelize -- Data storage and Database construction 
+- Database: PostgreSQL, Sequelize -- Data storage and Database construction 
 - Authentication: bcryptjs, express-session -- Password hashing and session-based login 
 - Testing: Jest -- Unit tests 
 - CI: GitHub Actions -- Run automated tests on pushes and pull requests 
@@ -77,12 +76,12 @@ managing-personal-finance-project/
 |-- .github/workflows/ci.yml           # CI workflow
 |-- .gitignore                          # Spacify the file that should not be commited to the github
 ```
-`database.sqlite` and `.env` is created or used locally by the application and should not be committed to GitHub.
+`.env` is created or used locally by the application and should not be committed to GitHub.
 
 ## Design Pattern
 The application follows an **MVC** design pattern
 
-- Model: Sequelize models represent users, personal information, and financial data and interact with SQLite.
+- Model: Sequelize models represent users, personal information, and financial data and interact with PostgreSQL.
 - View: HTML and CSS render the interface; frontend JavaScript updates displayed content.
 - Controller: Express route handlers validate and process API requests, interact with models, and return responses. Frontend JavaScript handles form events and communicates with the API.
 
@@ -98,7 +97,7 @@ When a user successfully records a transaction, the subject calls the notify() m
 
 ## Technical Decisions
 - Express API: Separates front end and backend so that browser does not access tp thedatabase directly.
-- Sequelize + SQLite: Simplifies local development; However, SQLite is not ideal for persistence when it comes to deployment 
+- Sequelize + PostgreSQL: Make sure that the database will be consistent 
 - Session-based authentication: Backend can identify the logged-in user and return only the records associated with that user's account
 - Environment-specific configuration: Allows the use of the same application code in both environments(local and Render) without manually rewriting URLs and cookie settings.
 

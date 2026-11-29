@@ -42,10 +42,13 @@ app.use(session({
 console.log("NODE_ENV:", process.env.NODE_ENV);
 console.log("Secure cookies enabled:", process.env.NODE_ENV === "production");
 
-// connection with the database
-const sequelize = new Sequelize({
-    dialect: "sqlite",
-    storage: "./database.sqlite",
+// make sure DATABASE_URL exists
+if (!process.env.DATABASE_URL) {
+    throw new Error("DATABASE_URL environment variable is missing.");
+}
+// connection with the PostgreSQL database
+const sequelize = new Sequelize(process.env.DATABASE_URL, {
+    dialect: "postgres",
     logging: false
 });
 
@@ -347,11 +350,6 @@ async function startServer() {
         app.listen(PORT, "0.0.0.0", () => {
             console.log(`Server running on port ${PORT}`);
         });
-        const users = await User.findAll({
-            attributes: ["id", "email"]
-        });
-
-console.log("Registered users:", users.map(user => user.toJSON()));
 
     } catch (error) {
         console.error("Unable to start server:", error);
@@ -739,7 +737,7 @@ app.post("/saving-goals", requireLogin, async (req, res) => {
             });
         }
 
-        // create the savings goal in SQLite
+        // create the savings goal in database
         const newGoal = await SavingGoal.create({
             userId,
             name: name.trim(),
