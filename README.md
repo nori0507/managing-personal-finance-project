@@ -1,9 +1,8 @@
 # managing-personal-finance-project
 This application will help user managing their personal finance.
-The application solves the problem that many students and young adults face regarding their personal financial management. By building a complete system from user authentication to financial tracking to solve a real-world problem
+The application solves the problem that many students and young adults face regarding their personal financial management. By building a complete system from user authentication to financial tracking to solve a real-world problem.
 
 **Note**
-- Layout adjustment for the smaller window has not implemented yet.
 - Unit tests use mocks.
 
 ## Live Application
@@ -136,6 +135,9 @@ Tests mock API responses and check expected function behavior. Passing unit test
 ![Main page showing saving goals](screenshots/saving_goals.png)
 
 ## Deployment
-The frontend is deployed as a Render Static Site and the Express backend as a Render Web Service. The deployed frontend calls the deployed backend API over HTTPS.
+The frontend is deployed as a Render Static Site and the Express backend as a Render Web Service. The deployed frontend calls the deployed backend API over HTTPS. The backend is connected to a PostgreSQL database hosted on Neon to ensure data persistence across server restarts and redeployments.
 
-Production environment settings includes `SESSION_SECRET`, `FRONTEND_URL`, `NODE_ENV=production`. `FRONTEND_URL` will be different for frontend and backend. For the Static Site(frontend), you can use the value that is in your local .env file while you have to use the Static Site render URL for the Web Service's(backend) `FRONTEND_URL` variable.
+Production environment settings includes `SESSION_SECRET`, `FRONTEND_URL`, `NODE_ENV=production`, and `DATABASE_URL`. `FRONTEND_URL` will be different for frontend and backend. For the Static Site(frontend), you can use the value that is in your local .env file while you have to use the Static Site render URL for the Web Service's(backend) `FRONTEND_URL` variable. The `DATABASE_URL` environment variable contains the PostgreSQL connection string provided by Neon.
+
+## Layout
+The application has a simple, user-friendly layout that is easy to navigate. layout is alos adjusted  for smaller screens, allowing users to manage their finances comfortably on both desktop and mobile devices.
