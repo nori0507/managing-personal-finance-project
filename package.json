@@ -5,7 +5,9 @@
   "main": "api-service.js",
   "scripts": {
     "test": "jest",
-    "start": "node api-service.js"
+    "start": "node api-service.js",
+    "test:unit": "jest --testPathIgnorePatterns=integration.test.js",
+    "test:integration": "jest integration.test.js --runInBand"
   },
   "repository": {
     "type": "git",
@@ -21,11 +23,11 @@
   "homepage": "https://github.com/nori0507/managing-personal-finance-project#readme",
   "devDependencies": {
     "jest": "^30.5.2",
-    "jest-environment-jsdom": "^30.5.2"
+    "jest-environment-jsdom": "^30.5.2",
+    "supertest": "^7.3.2"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
-    "corps": "^0.1.0",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",

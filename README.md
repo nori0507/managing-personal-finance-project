@@ -9,6 +9,7 @@ The application solves the problem that many students and young adults face rega
 - Frontend(deployed website): https://managing-personal-finance-project.onrender.com
 - Backend: https://managing-personal-finance-project-web.onrender.com
 - Github: https://github.com/nori0507/managing-personal-finance-project
+- Database(production): https://console.neon.tech/app/projects/curly-haze-48649593/branches/br-cold-hill-bfda1mls
 
 ## Features and Usage Examples
 - Sign up: Open the signup page, enter an email and password, and create an account. 
@@ -31,6 +32,15 @@ Create a `.env` file in the project root:
 NODE_ENV=development
 FRONTEND_URL=http://127.0.0.1:5500
 SESSION_SECRET=replace-with-a-long-random-secret
+DATABASE_URL="replace-with-development-database-connection-URL"
+```
+Create a `.env.test` file in the project root:
+```
+SESSION_SECRET=replace-with-your-session-secret-for-testing
+NODE_ENV=test
+FRONTEND_URL=http://127.0.0.1:5500
+DATABASE_URL="replace-with-test-database-connection-URL"
+TEST_DATABASE_HOST="replace-with-test-database-host"
 ```
 
 ### 3. Start the backend
@@ -50,7 +60,7 @@ Open `index.html` with VS Code Live Server. The page will be redirected to the l
 - Backend: Node.js, Express -- API endpoints and server logic 
 - Database: PostgreSQL, Sequelize -- Data storage and Database construction 
 - Authentication: bcryptjs, express-session -- Password hashing and session-based login 
-- Testing: Jest -- Unit tests 
+- Testing: Jest, Supertest -- Unit and Integration tests 
 - CI: GitHub Actions -- Run automated tests on pushes and pull requests 
 - Hosting: Render -- frontend(static) and backend(web service) 
 
@@ -68,7 +78,7 @@ managing-personal-finance-project/
 |-- personal-info.js                    # Personal information logic
 |-- financial-management-function.js    # Financial management (main page) logic
 |-- api-service.js                      # Express backend and database API
-|-- __test__/                           # Jest tests
+|-- __test__/                           # Unit and Integration tests
 |-- jest.config.js                      # Jest configuration
 |-- package.json                        # Dependencies and npm scripts
 |-- package-lock.json                   # Locked dependency versions
@@ -100,14 +110,35 @@ When a user successfully records a transaction, the subject calls the notify() m
 - Session-based authentication: Backend can identify the logged-in user and return only the records associated with that user's account
 - Environment-specific configuration: Allows the use of the same application code in both environments(local and Render) without manually rewriting URLs and cookie settings.
 
-## Unit tests
-Run the unit tests locally:
+## Unit and Integration tests
+Run the tests locally:
 ```
 npm test
 ```
-The Jest suite covers successful and unsuccessful login, signup, personal information updates and retrieval, category updates, transaction saving, balance retrieval, and display-related behavior.
+### Unit test
+The Jest suite covers successful and unsuccessful of the following arears:
+- login 
+- signup  
+- personal information updates and retrieval 
+- category updates  
+- transaction saving 
+- balance retrieval
+- display-related behavior.
 
-Tests mock API responses and check expected function behavior. Passing unit tests does not prove that the deployed frontend, backend, database, and cookies work together; manual end-to-end verification is also necessary.
+Unit tests mock API responses and check expected function behavior. Passing unit tests does not prove that the deployed frontend, backend, database, and cookies work together; manual end-to-end verification is also necessary.
+
+### Integration test
+All integration tests are stored in integration.test.js. While unit tests verify the functionality of individual functions, integration tests verify that multiple components of the application work together correctly. Integration testing is implemented using Jest and Supertest. Supertest sends HTTP requests directly to the Express application, allowing interactions between API endpoints, authentication sessions, backend logic, and the PostgreSQL database to be tested.
+
+The integration tests cover the following areas:
+- Database connectivity
+- User authentication and personal information management
+- Transaction recording and account balance calculations
+- Automatic savings allocation based on target dates
+- Transaction search and filtering
+- Logout and session management
+- Data isolation between different users
+- Error handling and invalid input validation
 
 ## Screenshots
 ### Login page
@@ -141,3 +172,10 @@ Production environment settings includes `SESSION_SECRET`, `FRONTEND_URL`, `NODE
 
 ## Layout
 The application has a simple, user-friendly layout that is easy to navigate. layout is alos adjusted  for smaller screens, allowing users to manage their finances comfortably on both desktop and mobile devices.
+
+## CI/CD Pipeline
+### Continuous Integration (CI)
+GitHub Actions automatically executes unit and integration tests whenever changes are pushed to the repository or a pull request is created. 
+
+### Continuous Deployment (CD)
+Render is connected to the GitHub repository and automatically redeploys both the frontend and backend when changes are pushed or merged into the main branch.
