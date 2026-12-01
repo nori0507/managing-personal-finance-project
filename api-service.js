@@ -1,6 +1,22 @@
 //backend
 //dealing things related to the database
-require("dotenv").config(); //to use the env variable
+
+const dotenv = require("dotenv");
+const path = require("path");
+// usign environment variables based on the current environment
+if (process.env.NODE_ENV === "test") {
+    const result = dotenv.config({
+        path: path.join(__dirname, ".env.test"),
+        override: true
+    });
+
+    if (result.error || !result.parsed?.DATABASE_URL) {
+        throw new Error("Testing database configuration missing.");
+    }
+} else {
+    dotenv.config();
+}
+
 const session = require("express-session"); //to identify login session id
 
 const express = require("express");
@@ -45,6 +61,13 @@ console.log("Secure cookies enabled:", process.env.NODE_ENV === "production");
 // make sure DATABASE_URL exists
 if (!process.env.DATABASE_URL) {
     throw new Error("DATABASE_URL environment variable is missing.");
+}
+// prevent integration tests from using the wrong database
+if (process.env.NODE_ENV === "test") {
+    const databaseHost = new URL(process.env.DATABASE_URL).hostname;
+    if (databaseHost !== process.env.TEST_DATABASE_HOST) {
+        throw new Error("Integration tests have to use the testing database.");
+    }
 }
 // connection with the PostgreSQL database
 const sequelize = new Sequelize(process.env.DATABASE_URL, {
@@ -867,5 +890,17 @@ app.post("/logout", (req, res) => {
     });
 });
 
-// make sure we have the tables ready before user tries to make modifications to them
-startServer();
+// start the server only when this file is executed directly
+if (require.main === module) {
+    startServer();
+}
+
+// Export components for integration testing
+module.exports = {
+    app,
+    sequelize,
+    User,
+    PersonalInfo,
+    Transaction,
+    SavingGoal
+};

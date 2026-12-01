@@ -1,7 +1,7 @@
 # Workflow name shown in Actions tab
 name: CI
 
-# Trigger by all the branches on push and PRs to main
+# Trigger by pull and push from all branches
 on:
   push:
     branches: ['**']
@@ -28,7 +28,24 @@ jobs:
     # Install packages
     - name: Install dependencies
       run: npm install
-    
-    # Run the test suite
-    - name: Run tests
-      run: npm test
+
+    # Run unit tests
+    - name: Run unit tests
+      run: npm run test:unit
+
+    # Create testing environment file
+    - name: Create .env.test
+      env:
+        DATABASE_URL: ${{ secrets.TEST_DATABASE_URL }}
+        TEST_DATABASE_HOST: ${{ secrets.TEST_DATABASE_HOST }}
+        SESSION_SECRET: ${{ secrets.TEST_SESSION_SECRET }}
+      run: |
+        echo "DATABASE_URL=$DATABASE_URL" > .env.test
+        echo "TEST_DATABASE_HOST=$TEST_DATABASE_HOST" >> .env.test
+        echo "SESSION_SECRET=$SESSION_SECRET" >> .env.test
+        echo "NODE_ENV=test" >> .env.test
+        echo "FRONTEND_URL=http://127.0.0.1:5500" >> .env.test
+
+    # Run integration tests
+    - name: Run integration tests
+      run: npm run test:integration
