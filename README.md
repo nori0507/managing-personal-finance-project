@@ -48,12 +48,22 @@ TEST_DATABASE_HOST="replace-with-test-database-host"
 node api-service.js
 ```
 ### 4. Start the frontend
-Open `index.html` with VS Code Live Server. The page will be redirected to the login page right after.
+Open `mainpage.html` with VS Code Live Server. The page will be redirected to the login page right after.
+
+### Note
+If you are creating your own repository expanding on this, you have to create three **New Repository Secret** with the following names. Use the values within your `.env.test`:
+- TEST_DATABASE_HOST
+- TEST_DATABASE_URL
+- TEST_SESSION_SECRET
 
 
 ### Troubleshooting
-- `node api-service.js` does not start: Confirm `npm install` completed, `.env` exists, and port 3000 is available. 
+- `node api-service.js` does not start: Confirm `npm install` completed, `.env` and `.env.test` exists, and port 3000 is available. 
 - Frontend requests fail: Confirm the backend is running, the API base URL is correct, and `FRONTEND_URL` exactly matches the browser's frontend origin. 
+- Database connection fails: Verify that `DATABASE_URL` contains the correct PostgreSQL connection string provided by Neon and that the database is accessible.
+- Integration tests fail to connect to the testing database: Confirm that `.env.test` exists and that `TEST_DATABASE_HOST` matches the hostname of the designated testing database.
+- GitHub Actions workflow fails: Open the Actions tab in the GitHub repository, identify the failed step, and review its execution logs. If the integration tests fail, verify that the required GitHub Secrets are correctly configured.
+- Render deployment fails: Review the deployment logs in the Render dashboard and verify that the required production environment variables are configured.
 
 ## Technology Used in the Application
 - Frontend: HTML, CSS, JavaScript -- Pages, interactions, and API requests 
